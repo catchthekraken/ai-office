@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "local.ai-office",
+	"version": "0.1.0",
+	"title": "栖岸 · Riverside",
+	"description": "河畔像素小屋 · 五个伙伴、年糕和你"
+}

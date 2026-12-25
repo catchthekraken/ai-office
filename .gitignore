@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+previews/*
+!previews/river-loggia0.png
+!previews/river-loggia1.png
+!previews/balcony-seat.png

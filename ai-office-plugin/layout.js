@@ -1,0 +1,72 @@
+import { clothesCSS, controls, threshold } from "./homecoming.js";
+// Static, shadow-scoped artwork and controls.
+export const style = `
+*{box-sizing:border-box} [hidden]{display:none!important}
+.office{--cream:#fff2cf;--line:#3b2931;--honey:#ffcd71;--sage:#9de3b5;isolation:isolate;position:relative;display:grid;place-items:center;min-height:100%;overflow:hidden;background:linear-gradient(#132b37,#234645 56%,#325746);color:var(--cream);font:14px/1.45 system-ui,sans-serif;color-scheme:dark;padding:clamp(10px,1.8cqh,24px) clamp(15px,2cqw,34px);grid-template-columns:minmax(0,1fr)}
+
+main{width:min(100%,calc((96cqh - 74px)*1.34615),1900px);display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+header,.tools,.line{display:flex;align-items:center;gap:10px}
+header{grid-column:1/-1;justify-content:flex-end;margin-bottom:3px}
+button{color:inherit;font:inherit;border:0;min-width:0}button{cursor:pointer;transition:transform .12s,filter .15s;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:650;background:#284949;border:2px solid #132831;box-shadow:inset 0 2px #ffffff25,0 2px #12252d;border-radius:8px;padding:0 14px;height:40px;white-space:nowrap}
+button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #ffe58d;outline-offset:3px}
+#clock{font:bold 15px ui-monospace,monospace;color:#ffe09a}canvas{image-rendering:pixelated;display:block}.scene{grid-column:1;grid-row:2;position:relative;align-self:start;border-radius:5px;box-shadow:0 0 0 2px #ffc76e,0 0 0 5px #683d34,0 0 0 7px #241f29,0 12px 0 #111c2659,0 16px 36px #0b192658;margin:6px}#room{width:100%;border-radius:5px;touch-action:manipulation;filter:saturate(1.09)}
+
+#toast{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;pointer-events:none;background:#192c33f5;color:var(--honey);padding:9px 14px;border:1px solid #c99454;border-radius:9px;z-index:1}#toast:empty{display:none}
+
+.line canvas{width:72px;border:2px solid #795242;border-radius:8px;background:#eee2c4}.line button{margin-left:auto}.line b{font-size:22px}dialog{padding:20px;width:min(94vw,390px);background:#1f3a39;color:#ffefd2;border-radius:13px;border:3px solid #edbc74;box-shadow:0 0 0 4px #47302a,0 26px 70px #051919aa}dialog::backdrop{background:#0c1d28a8;backdrop-filter:blur(3px)}small{color:#acc9b8}#job{white-space:pre-line;overflow-wrap:anywhere;line-height:1.9;border-top:1px dashed #58785f;padding-top:12px;color:#ffda93}
+dialog{width:min(94vw,418px);max-height:90dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#669886 #193533}.line{gap:14px}.line canvas{width:72px}#summary{color:#fee1a0;font-size:13px;margin:12px 0}
+#wall{width:min(92vw,850px);padding:12px;background:#493137;border:3px solid #ad754f;color:#ffe6ba}#wall button{background:#704638;border-color:#392332;color:#ffedce}#wall canvas{width:100%;display:block;margin:12px auto}#wall .line{justify-content:space-between}#wall small{display:block;text-align:center}#wall button{height:32px}#pages{display:flex;gap:6px;justify-content:center;margin-bottom:10px}#pages button{font-size:12px;padding:0 10px}#pages [aria-pressed=true]{background:#f6ce87;color:#233540}#pages button:disabled{opacity:.5;cursor:default}
+
+.scene{overflow:clip;touch-action:none;user-select:none;-webkit-user-select:none}#world{position:relative;transform-origin:0 0;touch-action:none}#room{touch-action:none}#home{position:absolute;right:9px;bottom:10px;font-size:12px;height:32px;background:#163532ea;border:1px solid #ffdc9a;padding:0 12px;box-shadow:0 2px 6px #14232380}
+#outside{display:block;width:100%;height:auto;border:0;padding:0;box-shadow:none;transform:none;filter:none;border-radius:0;cursor:zoom-in}#floor{position:relative}#room{border-radius:0}#vista{width:100%;height:auto}#outside:focus-visible{outline-offset:-3px}
+
+.office,main,.scene{display:block;width:100%;height:100%;padding:0;margin:0;box-shadow:none;border-radius:0;overflow:hidden}
+#world{width:100%;height:auto;bottom:auto;aspect-ratio:1640/960}
+.office:fullscreen .scene{background:linear-gradient(#20374b,#101b30 50%,#183541)}
+.scene{container-type:size}#outside{position:absolute;bottom:90%;height:10%}#floor{position:absolute;bottom:0;width:100%;height:90%}#room,#vista{width:100%;height:100%}
+header{position:absolute;inset: max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) auto max(10px,env(safe-area-inset-left));z-index:2;pointer-events:none}
+.tools{background:#142132cb;border:1px solid #fff2c040;border-radius:8px;gap:7px;padding:4px 8px;box-shadow:0 2px 0 #12213840;height:34px}.tools{pointer-events:auto}#clock,#expand{border:none;background:transparent;box-shadow:none;padding:0 4px;font-size:13px;height:28px}#expand svg{width:17px;height:17px}#toast{top:15%}#home{right:max(9px,env(safe-area-inset-right))}
+#world:active{cursor:grabbing}
+@container(max-height:500px){.tools{height:25px;gap:5px;padding:1px 6px}#clock{font-size:10px}#expand,#clock{height:22px;padding:0 2px}#expand svg{width:14px}#home{height:25px;font-size:10px}}
+#letter{padding:12px;width:min(94vw,470px);background:#fff1cb;color:#613f33;border:4px solid #935031;border-radius:6px;box-shadow:0 0 0 2px #ffda8e,0 12px 30px #15131acc}
+#letter canvas{width:100%;max-height:31dvh;object-fit:cover;border:2px solid #854533}#letter .line{margin:8px 4px 0}#letter h2{font:700 17px Georgia,serif;margin:0}#letter button{font-size:12px;border:0;height:27px;color:#fff6ce;background:#326460}#letter p{font-size:14px;line-height:1.9;margin:8px 5px;background:repeating-linear-gradient(transparent 0 1.82em,#ce92645c 1.82em 1.9em)}#letter footer{text-align:right;font-size:12px;color:#944834;margin:4px}
+#atlas{width:min(94vw,1040px,calc(151dvh - 205px));padding:12px;background:#1d3237;border-color:#e8b673}#atlas canvas{margin:10px auto;width:100%;cursor:crosshair;border:2px solid #9b6846}#atlas .line{justify-content:space-between}#atlas button,#follow{height:30px;font-size:13px;padding:0 11px}#atlas nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}#atlas nav button{background:#355853}
+@media(max-height:620px) and (orientation:landscape){#atlas[open]{display:grid;width:min(96vw,calc(143dvh + 124px));grid-template-columns:minmax(0,1fr) 225px;column-gap:10px;align-items:center;padding:9px}#atlas .line{grid-column:1/-1}#atlas canvas{margin:6px 0 0}#atlas nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#atlas nav button{font-size:12px;white-space:nowrap;height:clamp(23px,9dvh,34px);padding:0 3px}}#atlas button:hover{color:var(--honey)}#follow{margin-left:auto}
+#book{background:#ffebbd;color:#4d3030;border:5px solid #ac5838;width:min(94vw,494px);padding:13px 18px}#book canvas{width:100%;margin:9px 0;border-radius:5px}#book p{line-height:1.85;font-size:15px;min-height:3.7em;margin:7px 0}#book .line{justify-content:space-between;gap:6px}#book button{height:29px;font-size:12px;padding:0 10px;margin:0;background:#365e56;color:#fff0c8}#book button:disabled{opacity:.4}#folio{font:13px Georgia,serif}#bookTitle{font-size:18px}
+#sailBar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:#142834f5;padding:6px 9px;border:1px solid #dda568;border-radius:10px;width:max-content;max-width:95%;font-size:13px}#sailBar button{height:30px;padding:0 11px;font-size:13px}#navigate{background:#ffcd77;color:#332532}#navigate:disabled{opacity:.65}#sailBar span{color:#ffecbe}#fold{width:min(96vw,485px);padding:13px;background:#18333d;border-color:#e8b576}#fold .line{justify-content:space-between;gap:5px}#fold button{padding:6px 11px;font-size:14px;height:32px}#paperBoat{width:100%;height:min(26dvh,150px);object-fit:contain;background:#173741;margin:8px auto;border:1px solid #daac6b}#paperHint{font-size:14px;margin:8px 0;color:var(--cream)}#inks{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-bottom:9px}#inks button[aria-pressed=true],#crease{background:#ffd07f;color:#362132}#fold #crease{margin:auto;min-width:128px}
+#journal{width:min(94vw,630px);padding:14px 18px;background:#213340;border-color:#dba869}#journal button{font-size:13px;padding:6px 12px;height:31px;background:#445468}#journal button[aria-pressed=true],#journal button:hover{background:#f3c477;color:#342230}#journal .line,#memories div,#memories article{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#journal .line{position:sticky;top:-14px;background:#213340;padding:6px 0 10px}#journalClose{margin-left:auto}#journal .line b{font-size:17px}#journal .line button{margin-left:0}#journal .line{z-index:1}#journal .line #journalClose{margin-left:auto}#memories{display:grid;gap:10px;margin:8px 0}#memories article{background:#172831;border-radius:5px;padding:6px 9px}#memories canvas{width:112px;border:3px solid #ffebbd}#archiveHint{color:#e2cca6;font-size:12px}#memories .dates{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;background:#172734;border-radius:5px;padding:6px;font-size:13px;line-height:1.6}#memories .marked{color:#362535;background:#ffc878;border-radius:9px}#memories small{color:#e8b689}#memories p{margin:6px 0}
+#album{width:min(95vw,900px);padding:12px 16px;background:#1c3235}#album .line{justify-content:space-between;gap:7px;flex-wrap:wrap}#album button{height:30px;padding:0 11px;font-size:13px}#album button:disabled{opacity:.45}#album small{display:block;font-size:11px;margin-top:7px;text-align:center}#print{display:block;width:auto;height:auto;max-height:calc(83dvh - 130px);max-width:100%;margin:12px auto;box-shadow:0 4px 12px #0a1517}#printTitle{font-size:16px}#savePhoto,#albumLink{background:#f7c775;color:#392f30}#albumLink{margin-left:auto}#album nav{display:flex;gap:7px;align-items:center}#printCount{font:14px Georgia,serif}
+#journal button:disabled{opacity:.45;cursor:default}#memories .leaf{background:repeating-linear-gradient(#f7e9c9 0 27px,#dccaae 27px 28px);padding:16px 22px 10px 28px;color:#593b38;box-shadow:inset 7px 0 #a7614c,inset 10px 0 #edbe86;border-radius:3px 12px 12px 3px}#memories .leaf canvas{border:0;width:100%;margin-bottom:12px}#memories .leaf p{line-height:28px;font-size:15px;font-family:serif;margin:0 0 0}#memories .leaf small{display:block;text-align:right;color:#90533b}
+ ${clothesCSS}`;
+export const layout = `<div class="office">
+
+<main>
+<header>
+
+<div class="tools">
+
+<button id="clock" title="切换光照">
+</button><button id="expand" aria-label="全屏" title="全屏" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg></button>
+</div>
+</header>
+<div class="scene" tabindex="0" aria-label="栖岸 · Riverside，可双指或滚轮缩放，拖动平移，按 P 拍照，按 M 打开漫游图，按 0 还原"><div id="world">
+<button id="outside" aria-label="看阳台，再点天空放灯" title="看阳台 · 再点天空放灯"><canvas id="vista" width="560" height="96"></canvas></button><div id="floor"><canvas id="room" width="560" height="320">
+</canvas>
+</div></div>${controls}<button id="home" hidden>全景</button><div id="sailBar" hidden><span id="routeText" aria-live="polite"></span><button id="navigate"></button><button id="moor">收船</button></div><div id="toast" role="status"></div>
+</div>
+</main>${threshold}<dialog id="journal" aria-labelledby="journalTitle"><div class="line"><b id="journalTitle">河景房</b><button data-page>纪念墙</button><button data-page>布置与四季</button><button data-page>相约</button><button data-page>日记</button><button id="journalClose">收好</button></div><div id="memories"></div><small id="archiveHint"></small></dialog><dialog id="fold" aria-labelledby="paperTitle"><div class="line"><b id="paperTitle">西湾 · 纸船工坊</b><button id="putAway">收好</button></div><canvas id="paperBoat" width="146" height="48" aria-label="纸船预览"></canvas><p id="paperHint" aria-live="polite"></p><div id="inks"><button data-dye>柿子橙</button><button data-dye>薄荷青</button><button data-dye>桔梗紫</button><button data-dye>向日葵</button><button id="pattern">换印章</button></div><button id="crease">对折</button></dialog><dialog id="album" aria-labelledby="printTitle"><div class="line"><b id="printTitle"></b><button id="closePhoto">收起</button></div><canvas id="print"></canvas><div class="line"><nav><button id="beforePhoto" aria-label="上一张">‹</button><span id="printCount" aria-live="polite"></span><button id="afterPhoto" aria-label="下一张">›</button></nav><nav><button id="takePhoto">拍当前视野</button><button id="wholePhoto">拍全景</button><button id="savePhoto">保存 PNG</button></nav></div><small>原图仅本次保留（手拍最多 6 张）。纪念墙可在本机保留特别瞬间小图。</small></dialog><dialog id="book" aria-labelledby="bookTitle"><div class="line"><b id="bookTitle"></b><button id="bookClose">夹好书签</button></div><canvas width="224" height="44"></canvas><p aria-live="polite"></p><div class="line"><button id="earlier">上一页</button><span id="folio"></span><button id="later">下一页</button><button id="readTogether">邀人共读</button></div></dialog><dialog id="atlas" aria-label="栖岸漫游图"><div class="line"><b>栖岸 · 漫游图</b><button id="atlasClose">收起</button><button id="albumLink">相册</button></div><canvas width="1640" height="960" aria-label="点击画面前往此处"></canvas><nav><button>小屋</button><button>阳台</button><button>餐厅</button><button>花房</button><button>阅读角</button><button>阁楼</button><button>观星台</button><button>折纸船</button><button>我的房间</button><button>纪念墙</button><button>玄关</button><button>洗浴间</button><button>露台影院</button><button>庭院</button><button>河边栈道</button><button>风铃茶亭</button><button>院门</button></nav></dialog><dialog id="letter" aria-labelledby="letterTitle"><canvas width="360" height="96" aria-label="此刻的河岸"></canvas><div class="line"><h2 id="letterTitle">栖岸 · Riverside</h2><button>收好</button></div><p></p><footer>小屿、格罗克、Gemini、DeepSeek、Claude 和年糕 <svg aria-hidden="true" width="14" height="12" viewBox="0 0 14 12" fill="currentColor"><path d="M0 3h2v3H0zM3 0h3v4H3zM8 0h3v4H8zM12 3h2v3h-2zM5 5h4v2h2v4H3V7h2z"/></svg></footer></dialog><dialog id="person">
+<div class="line">
+<canvas width="36" height="36">
+</canvas>
+<div>
+<b id="who">
+</b>
+<br>
+<small id="role"></small><small id="outfit"></small>
+</div>
+<button aria-label="关闭人物卡">✕</button>
+</div>
+<p id="summary">
+</p><button id="follow">一起走</button>
+</dialog><dialog id="wall" aria-label="栖岸留言板"><div class="line"><span id="wallTitle">给家里的话</span><button aria-label="收起留言板">关闭</button></div><canvas width="864" height="360"></canvas><div id="pages"><button>寄语</button><button>Beijing</button></div><small id="note" hidden></small></dialog>
+</div>`;
